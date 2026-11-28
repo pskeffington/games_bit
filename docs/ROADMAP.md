@@ -40,3 +40,13 @@ User-confirmed interactive gameplay on 2026-11-27: keyboard movement worked, in-
 
 ## M02 genre backend implementation pass
 M02-P02A: A04/A06 authored a shared 6502 rules module, a machine-readable game registry, three cartridge variants (collect, chase, survival), and per-mode static packaging tests. Build evidence: [GitHub Actions run #44](https://github.com/pskeffington/games_bit/actions/runs/46103073103) passed five automated tests, compiled all four ROM outputs and validated headers, CHR, PRG and collect/starter equivalence. Status BUILT. A later survival damage-cooldown patch requires its own green CI evidence. A08 must test chase bounces, survival hits and scoring, and existing collect behavior in an emulator. The prior user's collect playtest applies to the earlier verified ROM, not automatically to a refactored binary.
+
+## M02-P03 — NES best-practices gate and common state machine
+- Purpose: carry the NES hardware/software literature findings into the working shared ROM engine before more genres are developed.
+- Sources: NES-001/002/003/004/006/008/010/011; see research/BEST_PRACTICES_AUDIT.md for source segments, exact decisions, risks and validation actions.
+- Code: src/nes/main.s now supports PLAY/PAUSE/GAME OVER state, Start-edge pause/restart, NMI frame serial, OAM update commit gate, explicit PPU scroll initialization and audio disable while no DPCM routine exists.
+- Tests: tests/test_source_contract.py statically enforces key source contracts; actual ROM compilation and emulator behavior must still be recorded.
+- Reviewer: A08 for input and state transition, A03 for NMI/OAM/PPU, A06 for build and checksums.
+- Acceptance: four ROMs build, source-contract tests pass; emulator verifies Start toggle, terminal restart, target scoring and no partial OAM updates. Unverified visual UI/state indicators remain M02-P04.
+- Failure/rollback: restore prior source revision if CI regresses; do not overwrite the user's previously tested build artifact.
+- Status: IN PROGRESS, awaiting post-change CI and emulator evidence.
