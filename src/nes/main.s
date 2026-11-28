@@ -1,6 +1,12 @@
 ; Minimal original NES NROM starter. CPU core: 2A03 (6502-compatible).
 ; See research IDs NES-001 through NES-011; visibility must be emulator verified.
 .setcpu "6502"
+.ifndef GAME_MODE
+GAME_MODE = 0
+.endif
+.if (GAME_MODE < 0) .or (GAME_MODE > 2)
+.error "GAME_MODE must be 0 (collect), 1 (chase), or 2 (survival)"
+.endif
 
 PPUCTRL   = $2000
 PPUMASK   = $2001
@@ -25,6 +31,11 @@ player_y:    .res 1
 score:       .res 1
 target_x:    .res 1
 target_y:    .res 1
+tick_divider: .res 1
+hazard_tick:  .res 1
+target_dir:   .res 1
+lives:        .res 1
+game_over:    .res 1
 
 .segment "RODATA"
 palette:
@@ -73,6 +84,13 @@ reset:
     sta player_y
     lda #0
     sta score
+    sta tick_divider
+    sta hazard_tick
+    sta game_over
+    lda #1
+    sta target_dir
+    lda #3
+    sta lives
     ldx #0
     jsr place_target
     lda player_y
@@ -157,6 +175,10 @@ read_pad:
 
 ; Moves one pixel/frame. Boundaries keep an 8x8 tile on-screen.
 update_player:
+.if GAME_MODE = 2
+    lda game_over
+    bne @frozen
+.endif
     lda buttons
     and #%00000001         ; right
     beq @left
@@ -191,7 +213,7 @@ update_player:
     beq @store
     dec player_y
 @store:
-    jsr check_collection
+    jsr game_tick
     lda player_y
     sec
     sbc #1
@@ -209,35 +231,12 @@ update_player:
     adc #3
     sta $0209
     rts
-
-; Collision is when the two 8x8 sprites overlap horizontally and vertically.
-; Adding 7 before comparing unsigned differences handles offsets -7 through +7.
-check_collection:
-    lda player_x
-    sec
-    sbc target_x
-    clc
-    adc #7
-    cmp #15
-    bcs @miss
-    lda player_y
-    sec
-    sbc target_y
-    clc
-    adc #7
-    cmp #15
-    bcs @miss
-    inc score
-    lda score
-    cmp #10
-    bcc @next
-    lda #0
-    sta score
-@next:
-    ldx score
-    jsr place_target
-@miss:
+.if GAME_MODE = 2
+@frozen:
     rts
+.endif
+
+.include "src/nes/engine/rules.inc"
 
 ; Score selects the next predetermined collectible position.
 ; This deterministic sequence is a gameplay fixture, not random generation.
