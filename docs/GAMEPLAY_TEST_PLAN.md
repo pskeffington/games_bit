@@ -1,0 +1,23 @@
+# NES collectible prototype — gameplay/emulator validation
+
+## Manual emulator procedure
+Emulator: Mesen Community Edition (record exact version/OS and ROM SHA256). Do not claim PASS until recorded.
+
+| Case | Procedure | Expected behavior | Status |
+| --- | --- | --- | --- |
+| E01 | Cold boot with no buttons | black background, player diamond, target icon, score 0 | NOT RUN |
+| E02 | Hold right for 10 frames | player moves 10 pixels right within screen | NOT RUN |
+| E03 | Hold left/up/down independently | exactly one-pixel-per-frame direction | NOT RUN |
+| E04 | Move into each corner | player cannot leave visible tile bounds | NOT RUN |
+| E05 | Collide with first target at (48,80) | score increments 0->1, target relocates to (192,160) | NOT RUN |
+| E06 | Collect nine more targets | score progresses through 9, then wraps to 0 | NOT RUN |
+| E07 | Hold both left and right, up and down | deterministic result, no memory corruption | NOT RUN |
+| E08 | Inspect PPU sprite OAM after NMI | 3 visible sprites with tile IDs 1,2,3+score | NOT RUN |
+| E09 | Run 5-minute session with controls | no crash, PPU artifact or persistent input hang | NOT RUN |
+| E10 | Inspect input with DMC disabled | stable controller reads | NOT RUN |
+
+## Engineering notes
+A player and a target on the same scanline count against the NES limit of eight sprites/scanline. Avoid assuming full 256-byte OAM is simultaneously visible. Rendering the sprite score as a tile rather than a background text layer is intentional until nametable writes are implemented. Color or timing inconsistencies must be captured with emulator screenshots and CPU/PPU breakpoints.
+
+## Evidence receipt
+Record branch/commit, compiler versions, ROM SHA256, emulator version, tested region, screenshot/trace paths, observed results, and any defects. Emulator acceptance is distinct from static tests and real hardware acceptance.
