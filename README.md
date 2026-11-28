@@ -23,6 +23,10 @@ Verified CI evidence: [Actions run 46102199430](https://github.com/pskeffington/
 
 The shared 6502 engine builds `build/nes_starter.nes`, `build/nes_collect.nes`, `build/nes_chase.nes`, and `build/nes_survival.nes`. The new variants reuse movement, 8x8 collision, scoring, rendering and controller infrastructure. See [Game-type backend](docs/GAME_TYPES.md), [game catalog](games/catalog.json), and individual game descriptions under `games/`. The collector is the regression baseline; only the original collector has user-playtest evidence.
 
+## Engineering best-practice audit
+
+The next shared-engine pass applies NESdev hardware guidance to NMI/OAM ownership, PPU initialization, frame pacing, and input state transitions. See [source-to-code audit](research/BEST_PRACTICES_AUDIT.md). Compilation and source-contract tests do not establish emulator correctness for newly changed game modes.
+
 ## Research and coordination
 - [ROM layout and gameplay fixture](docs/ROM_BUILD_SPEC.md)
 - [Emulator gameplay test plan](docs/GAMEPLAY_TEST_PLAN.md)
