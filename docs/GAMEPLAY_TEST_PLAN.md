@@ -6,7 +6,7 @@ Emulator: Mesen Community Edition (record exact version/OS and ROM SHA256). Do n
 | Case | Procedure | Expected behavior | Status |
 | --- | --- | --- | --- |
 | E01 | Cold boot with no buttons | black background, player diamond, target icon, score 0 | NOT RUN |
-| E02 | Hold right for 10 frames | player moves 10 pixels right within screen | NOT RUN |
+| E02 | Hold right for 10 frames | player moves 10 pixels right within screen | PARTIAL: user reports keyboard-directed player movement; direction, frame count and displacement not recorded |
 | E03 | Hold left/up/down independently | exactly one-pixel-per-frame direction | NOT RUN |
 | E04 | Move into each corner | player cannot leave visible tile bounds | NOT RUN |
 | E05 | Collide with first target at (48,80) | score increments 0->1, target relocates to (192,160) | NOT RUN |
@@ -21,3 +21,6 @@ A player and a target on the same scanline count against the NES limit of eight 
 
 ## Evidence receipt
 Record branch/commit, compiler versions, ROM SHA256, emulator version, tested region, screenshot/trace paths, observed results, and any defects. Emulator acceptance is distinct from static tests and real hardware acceptance.
+
+## User gameplay observation — 2026-11-27 (America/New_York)
+User reports having run the compiled game using keyboard input in an emulator and verified that the on-screen player moves. This is direct user-reported interactive evidence, not independently captured emulator telemetry. Exact emulator/version, mapped keys, ROM checksum, movement directions, frame duration, screenshots, collectible collisions, score changes, and boundary cases were not supplied. Credit the narrow observed behavior (visible keyboard-controlled player movement) without marking E02's 10-frame quantitative criterion or E03-E10 accepted. Source: conversation confirmation. Follow-up: independently record representative input trace and test E04-E06.
