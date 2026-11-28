@@ -14,12 +14,19 @@ game_tick:
     lda game_over
     bne @done
     jsr survival_target
+    lda hit_cooldown
+    beq @check_hit
+    dec hit_cooldown
+    jmp @score_time
+@check_hit:
     jsr detect_overlap
     bcc @score_time
     dec lives
     lda lives
     beq @end_game
-    ldx #0
+    lda #45
+    sta hit_cooldown
+    ldx lives
     jsr place_target
 @score_time:
     inc tick_divider
