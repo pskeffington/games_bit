@@ -27,7 +27,7 @@ class EngineSourceContractTests(unittest.TestCase):
 
     def test_frame_serial_and_hardware_init(self):
         self.assertIn("inc frame_serial", self.source)
-        self.assertIn("sta $4015", self.source)
+        self.assertIn("stx $4015", self.source)
         self.assertEqual(self.source.count("sta PPUSCROLL"), 2)
         self.assertIn("bit PPUSTATUS", self.source)
 
