@@ -22,6 +22,9 @@ frame_ready: .res 1
 buttons:     .res 1
 player_x:    .res 1
 player_y:    .res 1
+score:       .res 1
+target_x:    .res 1
+target_y:    .res 1
 
 .segment "RODATA"
 palette:
@@ -29,6 +32,10 @@ palette:
 .byte $0F,$00,$10,$20,$0F,$00,$10,$20
 .byte $0F,$30,$21,$11,$0F,$30,$21,$11
 .byte $0F,$30,$21,$11,$0F,$30,$21,$11
+
+.segment "RODATA"
+target_x_positions: .byte 48,192,80,168,120,216,32,152,224,104
+target_y_positions: .byte 80,160,192,48,120,208,152,88,184,56
 
 .segment "CODE"
 reset:
@@ -64,6 +71,10 @@ reset:
     sta player_x
     lda #$70
     sta player_y
+    lda #0
+    sta score
+    ldx #0
+    jsr place_target
     lda player_y
     sec
     sbc #1                 ; sprite Y in OAM is top position minus 1
@@ -74,6 +85,26 @@ reset:
     sta $0202              ; palette 0, no flip
     lda player_x
     sta $0203
+    ; Second sprite is the collectible target (tile 2).
+    lda target_y
+    sec
+    sbc #1
+    sta $0204
+    lda #2
+    sta $0205
+    lda #0
+    sta $0206
+    lda target_x
+    sta $0207
+    ; Third sprite is the score digit (tile 3 = 0) at top-left.
+    lda #15
+    sta $0208
+    lda #3
+    sta $0209
+    lda #0
+    sta $020A
+    lda #16
+    sta $020B
 
     ; Upload palette with rendering disabled.
     bit PPUSTATUS
@@ -112,6 +143,8 @@ read_pad:
     sta PAD1
     lda #0
     sta PAD1
+    lda #0
+    sta buttons
     ldx #8
 @read:
     lda PAD1
@@ -158,12 +191,61 @@ update_player:
     beq @store
     dec player_y
 @store:
+    jsr check_collection
     lda player_y
     sec
     sbc #1
     sta $0200
     lda player_x
     sta $0203
+    lda target_y
+    sec
+    sbc #1
+    sta $0204
+    lda target_x
+    sta $0207
+    lda score
+    clc
+    adc #3
+    sta $0209
+    rts
+
+; Collision is when the two 8x8 sprites overlap horizontally and vertically.
+; Adding 7 before comparing unsigned differences handles offsets -7 through +7.
+check_collection:
+    lda player_x
+    sec
+    sbc target_x
+    clc
+    adc #7
+    cmp #15
+    bcs @miss
+    lda player_y
+    sec
+    sbc target_y
+    clc
+    adc #7
+    cmp #15
+    bcs @miss
+    inc score
+    lda score
+    cmp #10
+    bcc @next
+    lda #0
+    sta score
+@next:
+    ldx score
+    jsr place_target
+@miss:
+    rts
+
+; Score selects the next predetermined collectible position.
+; This deterministic sequence is a gameplay fixture, not random generation.
+place_target:
+    lda target_x_positions,x
+    sta target_x
+    lda target_y_positions,x
+    sta target_y
     rts
 
 nmi:
