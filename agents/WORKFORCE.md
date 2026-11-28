@@ -33,3 +33,11 @@ A role may advance only to the last observed step.
 - M01-P02 A03, reviewed by A08: screenshot/palette/sprite OAM visual check. Status BLOCKED until M01-P01 builds.
 - M01-P03 A04, reviewed by A08: controller movement and boundary behavior. Status BLOCKED until M01-P02.
 - M02-P01 A07+A03: first original playable loop and documented asset pipeline. Status NOT STARTED.
+
+## Multi-game backend pass ownership
+- A04 owns `src/nes/engine/rules.inc` and the per-mode runtime contracts; no independent edits to 6502 initialization.
+- A07 owns `games/catalog.json` and `games/<genre>/README.md` describing supported and planned genres; every game gets one unique ID, mode and ROM filename.
+- A06 owns `Makefile`, binary invariant checks and the CI artifact containing all variants.
+- A08 owns variant-specific gameplay playback and verifies each new game's ROM SHA256, movements, collision outcomes, timing and terminal states.
+- A03 must review sprite rendering and OAM scanline limits before expanded mode HUD/UI work.
+- A00 integrates after baseline regression and mode-specific emulator receipts, not on build success alone.
