@@ -34,3 +34,10 @@ The user confirmed the game ran and played, keyboard movement and gameplay actio
 - [GitHub Actions run #44](https://github.com/pskeffington/games_bit/actions/runs/46103073103): all four mapper-0 NROM images assembled and validated; five Python tests passed. Starter and collect images were byte-identical. Chase and Survival had distinct PRG bytes while retaining the same CHR data.
 - [GitHub Actions run #50](https://github.com/pskeffington/games_bit/actions/runs/46103098317): success after adding survival damage cooldown and hit-position changes.
 - Evidence type: BUILT + STATIC CHECKED. The new Chase and Survival genres have not had emulator gameplay verified. The earlier user playtest of Collect does not prove the refactored ROM was re-tested.
+
+## M02-P03 best-practices pass — compiled evidence (2026-11-28 UTC)
+- [CI run #73](https://github.com/pskeffington/games_bit/actions/runs/46103621483) at source commit `ef0d0db07de10e83be1c95d31ad1153c42a81245`: SUCCESS, 12 Python unit/source-contract tests, all four NROM ROMs assembled/linked, header/vector/CHR checks PASS, starter=collect binary identity check PASS.
+- [Full artifact](https://github.com/pskeffington/games_bit/actions/runs/46103621483/artifacts/15246209156) includes ROMs and linker maps.
+- SHA256: starter and collect `fb1a204c8bf27e3da4ed6c3c77a628768b0dc2ebba27ffafda96d018440e0724`; chase `3d7d7458f06e050c99adad48d6393d006b98df5065a17fb6fb3a5e41c47dfce7`; survival `17565a38e488e2ff399adb0bd7b26076514296935eda770189a1471f98f02c7e`.
+- Best practices source-to-code review: research/BEST_PRACTICES_AUDIT.md, linking OAM ownership, NMI framing, PPU warmup/scroll initialization, APU silence, and DPCM controller limitations to code and follow-up acceptance conditions.
+- Acceptance level: BUILT + STATIC CHECKED. Source review does not prove crash-free runtime, NMI cycle budget, accurate pause/resume or terminal restart. Those are pending explicit emulator verification of this build.
