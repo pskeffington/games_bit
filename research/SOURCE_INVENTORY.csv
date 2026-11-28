@@ -1,0 +1,16 @@
+id,title,url,source_type,topic,review_state
+NES-001,NESdev CPU,https://www.nesdev.org/wiki/CPU,technical-reference,CPU,REVIEW
+NES-002,NESdev CPU memory map,https://www.nesdev.org/wiki/CPU_memory_map,technical-reference,memory,REVIEW
+NES-003,NESdev PPU,https://www.nesdev.org/wiki/PPU,technical-reference,PPU,REVIEW
+NES-004,NESdev PPU OAM,https://www.nesdev.org/wiki/PPU_OAM,technical-reference,sprites,REVIEW
+NES-005,NESdev NROM,https://www.nesdev.org/wiki/NROM,technical-reference,mapper0,REVIEW
+NES-006,NESdev iNES,https://www.nesdev.org/wiki/INES,format-reference,ROM-header,REVIEW
+NES-007,NESdev NES 2.0,https://www.nesdev.org/wiki/NES_2.0,format-reference,ROM-header,REVIEW
+NES-008,NESdev controller reading,https://www.nesdev.org/wiki/Controller_reading,technical-reference,input,REVIEW
+NES-009,NESdev APU,https://www.nesdev.org/wiki/APU,technical-reference,audio,REVIEW
+NES-010,cc65 ca65 documentation,https://cc65.github.io/doc/ca65.html,official-documentation,assembler,REVIEW
+NES-011,cc65 ld65 documentation,https://cc65.github.io/doc/ld65.html,official-documentation,linker,REVIEW
+NES-012,Mesen Community Edition,https://github.com/MesenCE/Mesen2,project-repository,emulator,REVIEW
+NES-013,NESdev emulator tests,https://www.nesdev.org/wiki/Emulator_tests,testing-inventory,QA,REVIEW
+NES-014,NESdev PPU rendering,https://www.nesdev.org/wiki/PPU_rendering,technical-reference,PPU,REVIEW
+NES-015,NESdev Programming guide,https://www.nesdev.org/wiki/Programming_guide,technical-guide,initialization,REVIEW
