@@ -51,3 +51,11 @@ A02 owns CPU initialization and ABI, A03 PPU/OAM and tile transport, A04 gamepla
 
 ## Verification
 Build PASS means byte-valid ROMs, not gameplay correctness. New chase/survival modes are unverified in an emulator until their ROM hashes and behavior traces are recorded. Retain the previous user-verified collect ROM and compare its movement and scoring before any merge.
+
+## M02-P03 state-management contract
+- run_state zero-page value 0: PLAY, updates movement and rules.
+- run_state 1: PAUSE, reads inputs only. Start rising edge returns to PLAY.
+- run_state 2: GAME OVER, Start rising edge resets player position, score, mode timers, lives and target spawn. Only Survival currently enters GAME OVER upon three hits.
+- Frame pacing uses `frame_serial` incremented in NMI and `last_frame` consumed in the main loop.
+- Main sets `oam_ready=0` before editing OAM shadow, and commits with `oam_ready=1` after completing edits. NMI skips DMA unless committed. The source-to-hardware basis and remaining limits are documented in research/BEST_PRACTICES_AUDIT.md.
+- These states have **no visible title/pause/end overlay yet**; game-level UI/asset implementation and emulator tests remain separate.
