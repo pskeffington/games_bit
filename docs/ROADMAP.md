@@ -7,7 +7,7 @@ Goal: ship at least one original, legally distributable NES homebrew ROM from a 
 | ID | Outcome | Dependencies | Owner | Acceptance gate | Initial status |
 | --- | --- | --- | --- | --- | --- |
 | M00 | sourced hardware/specification and decision baseline | repository inventory | A01 | source rows link to claims, reviewer checks scope | REVIEW |
-| M01 | bootable NROM starter with controllable original sprite | M00 | A02 | clean assembly/link, header/size test, emulator boot and controls | READY |
+| M01 | bootable NROM starter with controllable original sprite | M00 | A02 | clean assembly/link, header/size test, emulator boot and controls | REVIEW: build passed and user-confirmed gameplay, instrumented edge checks pending |
 | M02 | reusable tile/sprite and game-loop framework | M01 | A03 | frame-by-frame state and 8-sprites-per-line checks | NOT STARTED |
 | M03 | original prototype with title, goals, scoring, fail/retry | M02 | A07 | recorded complete playthrough, no hard locks | NOT STARTED |
 | M04 | APU music/SFX and input collision tests | M02 | A05 | perceptual playback review, DMC conflict checks if used | NOT STARTED |
@@ -34,3 +34,6 @@ First: reproducibility, reset/NMI correctness, input, CHR. Second: visuals and c
 
 ## Acceptance evidence
 See docs/ACCEPTANCE.md. Status denotes observed evidence, not estimated completion. Source compilation, emulator execution, and real-console testing are three different claims.
+
+## First playable acceptance observation
+User-confirmed interactive gameplay on 2026-11-27: keyboard movement worked, in-game actions behaved correctly and the counter advanced. Treat as a successful qualitative gameplay milestone, not proof of all E01–E10 criteria. Next targeted pass: A08 documents emulator/version and exact ROM hash, then verifies boundary and score-wrap cases; A02 reviews frame synchronization. See docs/GAMEPLAY_TEST_PLAN.md.
