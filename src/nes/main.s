@@ -14,6 +14,7 @@ PPUSTATUS = $2002
 OAMADDR   = $2003
 PPUADDR   = $2006
 PPUDATA   = $2007
+PPUSCROLL = $2005
 OAMDMA    = $4014
 PAD1      = $4016
 
@@ -37,6 +38,11 @@ target_dir:   .res 1
 lives:        .res 1
 game_over:    .res 1
 hit_cooldown: .res 1
+oam_ready:   .res 1    ; main owns $0200 shadow until committed
+frame_serial: .res 1  ; increments each NMI; used for frame pacing
+last_frame:   .res 1  ; last frame consumed by main
+run_state:    .res 1  ; 0 PLAY, 1 PAUSED, 2 GAME OVER
+old_buttons:  .res 1  ; previous sampled controller state
 
 .segment "RODATA"
 palette:
@@ -61,6 +67,7 @@ reset:
     stx PPUCTRL
     stx PPUMASK
     stx $4010              ; disable DMC IRQ
+    stx $4015              ; disable all APU channels (no DPCM)
     bit PPUSTATUS
 @vblank1:
     bit PPUSTATUS
@@ -89,6 +96,11 @@ reset:
     sta hazard_tick
     sta game_over
     sta hit_cooldown
+    sta oam_ready
+    sta frame_serial
+    sta last_frame
+    sta run_state
+    sta old_buttons
     lda #1
     sta target_dir
     lda #3
@@ -140,6 +152,12 @@ reset:
     cpx #32
     bne @copy_palette
 
+    ; VRAM address writes change the internal scroll latch. Set explicit (0,0).
+    bit PPUSTATUS
+    lda #0
+    sta PPUSCROLL
+    sta PPUSCROLL
+
     ; Enable NMI, sprite rendering, including leftmost 8 pixels.
     lda #%10000000
     sta PPUCTRL
@@ -148,13 +166,55 @@ reset:
 
 main_loop:
 @wait:
-    lda frame_ready
+    lda frame_serial
+    cmp last_frame
     beq @wait
-    lda #0
-    sta frame_ready
+    sta last_frame
     jsr read_pad
+
+    ; Start presses toggle PLAY <-> PAUSED; when game over they restart.
+    lda buttons
+    and #$10
+    beq @no_start
+    lda old_buttons
+    and #$10
+    bne @no_start
+    lda run_state
+    cmp #2
+    beq @restart
+    eor #1
+    sta run_state
+    jmp @no_start
+@restart:
+    jsr reset_round
+@no_start:
+    lda buttons
+    sta old_buttons
+    lda run_state
+    bne main_loop
     jsr update_player
     jmp main_loop
+
+; Restart gameplay state without resetting the CPU or PPU.
+reset_round:
+    lda #0
+    sta run_state
+    sta score
+    sta tick_divider
+    sta hazard_tick
+    sta game_over
+    sta hit_cooldown
+    lda #3
+    sta lives
+    lda #1
+    sta target_dir
+    lda #$80
+    sta player_x
+    lda #$70
+    sta player_y
+    ldx #0
+    jsr place_target
+    rts
 
 ; Strobe 1 then 0; eight reads place A/B/Select/Start/U/D/L/R
 ; in bit positions 7/6/5/4/3/2/1/0.
@@ -216,6 +276,16 @@ update_player:
     dec player_y
 @store:
     jsr game_tick
+.if GAME_MODE = 2
+    lda game_over
+    beq @active
+    lda #2
+    sta run_state
+@active:
+.endif
+    ; NMI is allowed to transfer only a fully populated OAM shadow.
+    lda #0
+    sta oam_ready
     lda player_y
     sec
     sbc #1
@@ -232,6 +302,8 @@ update_player:
     clc
     adc #3
     sta $0209
+    lda #1
+    sta oam_ready
     rts
 .if GAME_MODE = 2
 @frozen:
@@ -255,12 +327,14 @@ nmi:
     pha
     tya
     pha
+    lda oam_ready
+    beq @skip_dma
     lda #0
     sta OAMADDR
     lda #$02               ; aligned $0200-$02FF OAM shadow
     sta OAMDMA
-    lda #1
-    sta frame_ready
+@skip_dma:
+    inc frame_serial
     pla
     tay
     pla
