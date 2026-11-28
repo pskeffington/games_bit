@@ -41,3 +41,6 @@ The user confirmed the game ran and played, keyboard movement and gameplay actio
 - SHA256: starter and collect `fb1a204c8bf27e3da4ed6c3c77a628768b0dc2ebba27ffafda96d018440e0724`; chase `3d7d7458f06e050c99adad48d6393d006b98df5065a17fb6fb3a5e41c47dfce7`; survival `17565a38e488e2ff399adb0bd7b26076514296935eda770189a1471f98f02c7e`.
 - Best practices source-to-code review: research/BEST_PRACTICES_AUDIT.md, linking OAM ownership, NMI framing, PPU warmup/scroll initialization, APU silence, and DPCM controller limitations to code and follow-up acceptance conditions.
 - Acceptance level: BUILT + STATIC CHECKED. Source review does not prove crash-free runtime, NMI cycle budget, accurate pause/resume or terminal restart. Those are pending explicit emulator verification of this build.
+
+## Multi-game load observation — 2026-11-27 (user report)
+The user stated, "games load," following delivery of the four multi-game NES images. Record a positive user-reported load/boot observation for the game builds. The report does not identify emulator version, exact ROM filenames/hashes used, or whether all three modes were individually tested. Do not infer movement, score, Start pause/restart, survival damage, timing or hardware compatibility from loading alone. Status: USER VERIFIED (load only), detailed regression REVIEW.
