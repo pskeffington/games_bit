@@ -25,3 +25,6 @@ R01 Verify source URLs and last relevant revision, recording access date and exa
 
 ## Evidence policy
 Each new design decision must cite one or more NES-IDs and a command, trace or observable criterion. Preserve disagreements and regional differences as explicit unknowns. Never claim a community wiki page is a hardware measurement.
+
+## Crosswalk pass M02-P03 — source-to-code best-practice audit
+Review performed for NES-001/002/003/004/006/008/010/011, with source-linked claims and code-specific acceptance checks in [BEST_PRACTICES_AUDIT.md](BEST_PRACTICES_AUDIT.md). Status is **SOURCE REVIEWED / runtime reproduction pending**, not hardware-verified. Added new decision topics: main-thread OAM ownership, NMI frame serial, PPU scrolling after palette writes, $4015 channel silence prior to DPCM audio, Start-edge state transitions. Primary source locators (stable URL anchors), local code paths, observations, and open risks are recorded there. No source claim was validated using a commercial ROM.
