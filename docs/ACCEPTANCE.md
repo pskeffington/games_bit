@@ -6,9 +6,9 @@ Do not silently infer later levels from earlier ones.
 | Gate | Deterministic condition | Evidence | State at scaffold |
 | --- | --- | --- | --- |
 | G00 research | URL, technical claim, source category, local decision and uncertainty on each row | research matrix | IMPLEMENTED; independent audit PENDING |
-| G01 assets | 8192-byte deterministic CHR; tile 0 blank; test tile nonempty | Python unittest | PENDING |
-| G02 linker | ca65/ld65 produce 40976-byte .nes for 16-byte header + 32 KiB PRG + 8 KiB CHR | make log + sha256 | PENDING |
-| G03 header | NES signature; 2 PRG, 1 CHR, mapper 0, NTSC, meaningful vectors | tools/check_rom.py | PENDING |
+| G01 assets | 8192-byte deterministic CHR; tile 0 blank; authored player/target/digits present | Python unittest | BUILT: 3/3 tests in Actions run 46102199430 |
+| G02 linker | ca65/ld65 produce 40976-byte .nes for 16-byte header + 32 KiB PRG + 8 KiB CHR | make log + sha256 | BUILT: Actions run 46102199430 |
+| G03 header | NES signature; 2 PRG, 1 CHR, mapper 0, NTSC, meaningful vectors | tools/check_rom.py | STATIC CHECKED: Actions run 46102199430 |
 | G04 emulator | ROM boots on MesenCE and shows original sprite | screenshot + emulator version | NOT RUN |
 | G05 input | directional button tests and corner bounds produce expected movement | emulator recording / input log | NOT RUN |
 | G06 timing | sprite DMA, vblank and NMI within budget, no visible artifacts | profiler / trace | NOT RUN |
@@ -18,3 +18,11 @@ CI is a proposal until the workflow actually runs. Build pass is not proof of co
 
 ## Human review
 Before marking a milestone ACCEPTED, the reviewer records: pass ID, commit SHA, exact ROM SHA-256, tool versions, pass/fail evidence, defects and waiver rationale if any.
+
+## M01-P01 actual build evidence (2026-11-28 UTC)
+- Workflow: https://github.com/pskeffington/games_bit/actions/runs/46102199430
+- Source head: `02bb3169d69d3871145a7a7e5a0c5cd6dc03aa2e`
+- Executed: `make test` -> 3 tests passed; `make clean all` -> ca65/ld65 build and `tools/check_rom.py` PASS.
+- ROM: `nes_starter.nes`, 40,976 bytes, SHA-256 `ecc9ef25ef2b80ba2605863eaeadc2133a6a939dba1c61e09713d80939470597`.
+- Artifact: https://github.com/pskeffington/games_bit/actions/runs/46102199430/artifacts/15246061112
+- Evidence level: BUILT + STATIC CHECKED. Emulator visual/input testing: NOT RUN; hardware test: NOT RUN. Build artifacts are not the same as accepted gameplay.
