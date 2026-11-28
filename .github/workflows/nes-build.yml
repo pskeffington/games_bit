@@ -24,7 +24,8 @@ jobs:
       - name: Save ROM and map
         uses: actions/upload-artifact@v4
         with:
-          name: nes-starter
+          name: nes-game-types
+          if-no-files-found: error
           path: |
-            build/nes_starter.nes
-            build/nes_starter.map
+            build/*.nes
+            build/*.map
