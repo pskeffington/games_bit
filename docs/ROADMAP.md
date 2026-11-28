@@ -1,0 +1,36 @@
+# games_bit engineering roadmap
+
+Goal: ship at least one original, legally distributable NES homebrew ROM from a reproducible build, after independent emulator verification, with reusable architecture for subsequent NES games.
+
+## Milestone register
+
+| ID | Outcome | Dependencies | Owner | Acceptance gate | Initial status |
+| --- | --- | --- | --- | --- | --- |
+| M00 | sourced hardware/specification and decision baseline | repository inventory | A01 | source rows link to claims, reviewer checks scope | REVIEW |
+| M01 | bootable NROM starter with controllable original sprite | M00 | A02 | clean assembly/link, header/size test, emulator boot and controls | READY |
+| M02 | reusable tile/sprite and game-loop framework | M01 | A03 | frame-by-frame state and 8-sprites-per-line checks | NOT STARTED |
+| M03 | original prototype with title, goals, scoring, fail/retry | M02 | A07 | recorded complete playthrough, no hard locks | NOT STARTED |
+| M04 | APU music/SFX and input collision tests | M02 | A05 | perceptual playback review, DMC conflict checks if used | NOT STARTED |
+| M05 | cross-emulator, region, performance, legal/accessibility audit | M03, M04 | A08 | deterministic ROM checksum and manual visual/audio report | NOT STARTED |
+| M06 | public tagged homebrew release | M05 | A00 | ROM, source, license/asset inventory and release notes | NOT STARTED |
+
+## Executable passes
+
+| Pass | Preconditions | Deliverables | Verification | Failure / rollback |
+| --- | --- | --- | --- | --- |
+| M00-P01 | source discovery | research/LITERATURE_MATRIX.md, research/SOURCE_INVENTORY.csv | references and technical claims independently spot-checked | retain unresolved row with question |
+| M01-P01 | ca65/ld65 installed | src/nes/main.s, src/nes/nrom.cfg, Makefile, CHR generator | make clean all; Python ROM checks | revert only pass files |
+| M01-P02 | ROM passes build | emulator boot observation and screenshot | verify palette, sprite position, no corruption in MesenCE | reopen P01 with trace |
+| M01-P03 | visible sprite | verified controller A/B/directions as applicable | right, left, up, down, corners and input ordering | isolate polling code |
+| M02-P01 | controlled sprite prototype | modular entity/tile/state engine | CPU-cycle and vblank budgets, deterministic frame test | revert subsystem only |
+| M02-P02 | engine stable | second original graphics set | palette, CHR layout and sprite-scanline stress test | revert asset addition |
+| M03-P01 | engine and assets | game design doc and one vertical slice | manual full loop demonstration | retain last known-good ROM |
+| M04-P01 | M02 complete | APU driver | no timer or IRQ regressions, emulator audio evidence | disable audio integration |
+| M05-P01 | playable slice | regression suite and matrix | MesenCE plus second emulator, separate real-hardware flag | block release on mismatch |
+| M06-P01 | prior acceptance | release package | checksum, provenance, instructions and human approval | do not tag |
+
+## Working priorities
+First: reproducibility, reset/NMI correctness, input, CHR. Second: visuals and collision. Third: audio and expanded mappers. Do not add MMC3, scrolling, save RAM, multiplayer, or a bespoke engine in the M01 scope.
+
+## Acceptance evidence
+See docs/ACCEPTANCE.md. Status denotes observed evidence, not estimated completion. Source compilation, emulator execution, and real-console testing are three different claims.
