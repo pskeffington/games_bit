@@ -36,6 +36,7 @@ hazard_tick:  .res 1
 target_dir:   .res 1
 lives:        .res 1
 game_over:    .res 1
+hit_cooldown: .res 1
 
 .segment "RODATA"
 palette:
@@ -87,6 +88,7 @@ reset:
     sta tick_divider
     sta hazard_tick
     sta game_over
+    sta hit_cooldown
     lda #1
     sta target_dir
     lda #3
