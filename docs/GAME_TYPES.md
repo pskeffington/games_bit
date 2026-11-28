@@ -6,7 +6,7 @@ The current code uses one NROM-256 assembly source with a compile-time GAME_MODE
 Build targets:
 - build/nes_starter.nes and build/nes_collect.nes: GAME_MODE=0. Static-target collection.
 - build/nes_chase.nes: GAME_MODE=1. Horizontal-moving target bounces between 16 and 232.
-- build/nes_survival.nes: GAME_MODE=2. Moving hazard follows player X every four frames, survival score per 60 frames, three-hit terminal freeze.
+- build/nes_survival.nes: GAME_MODE=2. Moving hazard follows player X every four frames, survival score per 60 frames, three-hit terminal freeze and 45-frame damage grace after the first two hits.
 
 The ROMs share 16-byte iNES header, 32 KiB PRG, and 8 KiB CHR. Individual files are independent game cartridges, not a game-selection menu. This is deliberate for mapper 0.
 
