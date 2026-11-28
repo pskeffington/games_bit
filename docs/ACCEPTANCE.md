@@ -9,8 +9,8 @@ Do not silently infer later levels from earlier ones.
 | G01 assets | 8192-byte deterministic CHR; tile 0 blank; authored player/target/digits present | Python unittest | BUILT: 3/3 tests in Actions run 46102199430 |
 | G02 linker | ca65/ld65 produce 40976-byte .nes for 16-byte header + 32 KiB PRG + 8 KiB CHR | make log + sha256 | BUILT: Actions run 46102199430 |
 | G03 header | NES signature; 2 PRG, 1 CHR, mapper 0, NTSC, meaningful vectors | tools/check_rom.py | STATIC CHECKED: Actions run 46102199430 |
-| G04 emulator | ROM boots on MesenCE and shows original sprite | screenshot + emulator version | NOT RUN |
-| G05 input | directional button tests and corner bounds produce expected movement | emulator recording / input log | NOT RUN |
+| G04 emulator | ROM boots and shows original sprites | user gameplay report, emulator version/screenshot not supplied | USER VERIFIED: played game with visible keyboard movement and score; instrumented evidence pending |
+| G05 input | directional button tests and corner bounds produce expected movement | user gameplay report; frame trace not supplied | PARTIAL USER VERIFIED: keyboard movement and actions behaved correctly; corner and per-direction tests pending |
 | G06 timing | sprite DMA, vblank and NMI within budget, no visible artifacts | profiler / trace | NOT RUN |
 | G07 release | licensed content, instructions, checksums, second-emulator review | release manifest | NOT RUN |
 
@@ -26,3 +26,6 @@ Before marking a milestone ACCEPTED, the reviewer records: pass ID, commit SHA, 
 - ROM: `nes_starter.nes`, 40,976 bytes, SHA-256 `ecc9ef25ef2b80ba2605863eaeadc2133a6a939dba1c61e09713d80939470597`.
 - Artifact: https://github.com/pskeffington/games_bit/actions/runs/46102199430/artifacts/15246061112
 - Evidence level: BUILT + STATIC CHECKED. Emulator visual/input testing: NOT RUN; hardware test: NOT RUN. Build artifacts are not the same as accepted gameplay.
+
+## Gameplay observation — 2026-11-27 (America/New_York)
+The user confirmed the game ran and played, keyboard movement and gameplay actions behaved correctly, and the score counter increased. This is positive first-hand qualitative gameplay evidence from the user, distinct from captured input/PPU traces and physical console validation. E05 target collision/score behavior is supported qualitatively; score wrap, screen-edge tests, duration, exact ROM checksum used, and emulator version remain unconfirmed. No faults reported. Do not mark the full M01 milestone ACCEPTED until its remaining test receipt is attached.
