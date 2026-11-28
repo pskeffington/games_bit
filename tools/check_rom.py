@@ -20,7 +20,13 @@ def validate(data: bytes) -> None:
                for i in (0, 2, 4)]
     assert all(0x8000 <= v < 0xFFFA for v in vectors), f"invalid vectors {vectors}"
     assert data[-8192:-8176] == bytes(16), "expected blank CHR tile 0"
-    assert any(data[-8192 + 16:-8192 + 32]), "expected populated CHR tile 1"
+    chr_rom = data[-8192:]
+    for tile_index in range(1, 13):
+        tile = chr_rom[tile_index * 16:(tile_index + 1) * 16]
+        assert any(tile[:8]), f"missing player/target/digit CHR tile {tile_index}"
+        assert tile[8:] == bytes(8), f"unexpected second bitplane for tile {tile_index}"
+    assert chr_rom[13 * 16:] == bytes(8192 - 13 * 16), "unexpected data outside authored tiles"
+    assert len(set(vectors)) == 3, "NMI, reset and IRQ vector addresses must be distinct"
 
 
 def main() -> None:
