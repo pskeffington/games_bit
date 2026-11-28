@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "platform": "NES NTSC",
+  "cartridge": "NROM-256",
+  "mapper": 0,
+  "games": [
+    {
+      "id": "collect",
+      "mode": 0,
+      "rom": "build/nes_collect.nes",
+      "genre": "arcade-collection",
+      "mechanics": [
+        "movement",
+        "overlap-collision",
+        "score-wrap",
+        "deterministic-spawns"
+      ],
+      "status": "user-verified-baseline-only"
+    },
+    {
+      "id": "chase",
+      "mode": 1,
+      "rom": "build/nes_chase.nes",
+      "genre": "moving-target-arcade",
+      "mechanics": [
+        "movement",
+        "overlap-collision",
+        "horizontal-bounce",
+        "score-wrap"
+      ],
+      "status": "emulator-test-pending"
+    },
+    {
+      "id": "survival",
+      "mode": 2,
+      "rom": "build/nes_survival.nes",
+      "genre": "survival-dodge",
+      "mechanics": [
+        "movement",
+        "moving-hazard",
+        "hit-points",
+        "survival-timer",
+        "terminal-freeze"
+      ],
+      "status": "emulator-test-pending"
+    }
+  ],
+  "planned": [
+    "maze",
+    "platformer",
+    "shooter",
+    "racing",
+    "adventure",
+    "rpg"
+  ]
+}
