@@ -8,7 +8,7 @@ Goal: ship at least one original, legally distributable NES homebrew ROM from a 
 | --- | --- | --- | --- | --- | --- |
 | M00 | sourced hardware/specification and decision baseline | repository inventory | A01 | source rows link to claims, reviewer checks scope | REVIEW |
 | M01 | bootable NROM starter with controllable original sprite | M00 | A02 | clean assembly/link, header/size test, emulator boot and controls | REVIEW: build passed and user-confirmed gameplay, instrumented edge checks pending |
-| M02 | reusable tile/sprite and game-loop framework | M01 | A03 | frame-by-frame state and 8-sprites-per-line checks | NOT STARTED |
+| M02 | reusable tile/sprite and game-loop framework | M01 | A03+A04 | build variant rules, test collision/frame states and 8-sprites-per-line checks | IN PROGRESS: three mode ROMs built in CI, new mode gameplay pending |
 | M03 | original prototype with title, goals, scoring, fail/retry | M02 | A07 | recorded complete playthrough, no hard locks | NOT STARTED |
 | M04 | APU music/SFX and input collision tests | M02 | A05 | perceptual playback review, DMC conflict checks if used | NOT STARTED |
 | M05 | cross-emulator, region, performance, legal/accessibility audit | M03, M04 | A08 | deterministic ROM checksum and manual visual/audio report | NOT STARTED |
@@ -37,3 +37,6 @@ See docs/ACCEPTANCE.md. Status denotes observed evidence, not estimated completi
 
 ## First playable acceptance observation
 User-confirmed interactive gameplay on 2026-11-27: keyboard movement worked, in-game actions behaved correctly and the counter advanced. Treat as a successful qualitative gameplay milestone, not proof of all E01–E10 criteria. Next targeted pass: A08 documents emulator/version and exact ROM hash, then verifies boundary and score-wrap cases; A02 reviews frame synchronization. See docs/GAMEPLAY_TEST_PLAN.md.
+
+## M02 genre backend implementation pass
+M02-P02A: A04/A06 authored a shared 6502 rules module, a machine-readable game registry, three cartridge variants (collect, chase, survival), and per-mode static packaging tests. Build evidence: [GitHub Actions run #44](https://github.com/pskeffington/games_bit/actions/runs/46103073103) passed five automated tests, compiled all four ROM outputs and validated headers, CHR, PRG and collect/starter equivalence. Status BUILT. A later survival damage-cooldown patch requires its own green CI evidence. A08 must test chase bounces, survival hits and scoring, and existing collect behavior in an emulator. The prior user's collect playtest applies to the earlier verified ROM, not automatically to a refactored binary.
