@@ -27,3 +27,6 @@ Record branch/commit, compiler versions, ROM SHA256, emulator version, tested re
 
 ## User gameplay observation — 2026-11-27 (America/New_York)
 User reports having run the compiled game using keyboard input in an emulator and verified that the on-screen player moves. This is direct user-reported interactive evidence, not independently captured emulator telemetry. Exact emulator/version, mapped keys, ROM checksum, movement directions, frame duration, screenshots, collectible collisions, score changes, and boundary cases were not supplied. Credit the narrow observed behavior (visible keyboard-controlled player movement) without marking E02's 10-frame quantitative criterion or E03-E10 accepted. Source: conversation confirmation. Follow-up: independently record representative input trace and test E04-E06.
+
+## Multi-game load observation — 2026-11-27 (user report)
+The user confirmed "games load" after the M02-P03 multi-cartridge build. Mark interactive loading as user-observed, not independently recorded. Exact ROM IDs, hashes, emulator version and the separate Chase/Survival mechanics tests remain to be captured. This report does not close E02-E10 or the new Start/pause/restart acceptance cases.
