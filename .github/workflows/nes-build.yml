@@ -1,0 +1,30 @@
+name: NES ROM build and static verification
+on:
+  push:
+    branches: [main, "scaffold/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install cc65
+        run: sudo apt-get update && sudo apt-get install -y cc65
+      - name: Record toolchain
+        run: |
+          ca65 --version
+          ld65 --version
+          python3 --version
+      - name: Unit tests
+        run: make test
+      - name: Build NROM ROM
+        run: make clean all
+      - name: Save ROM and map
+        uses: actions/upload-artifact@v4
+        with:
+          name: nes-starter
+          path: |
+            build/nes_starter.nes
+            build/nes_starter.map
