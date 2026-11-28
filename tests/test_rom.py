@@ -16,7 +16,10 @@ class CHRTests(unittest.TestCase):
         self.assertEqual(data[:16], bytes(16))
         self.assertNotEqual(data[16:24], bytes(8))
         self.assertEqual(data[24:32], bytes(8))
-        self.assertEqual(data[32:], bytes(8192 - 32))
+        self.assertNotEqual(data[32:48], bytes(16))
+        for tile_index in range(3, 13):
+            self.assertNotEqual(data[tile_index * 16:(tile_index + 1) * 16], bytes(16))
+        self.assertEqual(data[13 * 16:], bytes(8192 - 13 * 16))
 
     def test_reproducible(self):
         self.assertEqual(generate(), generate())
