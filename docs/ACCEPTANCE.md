@@ -29,3 +29,8 @@ Before marking a milestone ACCEPTED, the reviewer records: pass ID, commit SHA, 
 
 ## Gameplay observation — 2026-11-27 (America/New_York)
 The user confirmed the game ran and played, keyboard movement and gameplay actions behaved correctly, and the score counter increased. This is positive first-hand qualitative gameplay evidence from the user, distinct from captured input/PPU traces and physical console validation. E05 target collision/score behavior is supported qualitatively; score wrap, screen-edge tests, duration, exact ROM checksum used, and emulator version remain unconfirmed. No faults reported. Do not mark the full M01 milestone ACCEPTED until its remaining test receipt is attached.
+
+## Multi-game backend build evidence
+- [GitHub Actions run #44](https://github.com/pskeffington/games_bit/actions/runs/46103073103): all four mapper-0 NROM images assembled and validated; five Python tests passed. Starter and collect images were byte-identical. Chase and Survival had distinct PRG bytes while retaining the same CHR data.
+- [GitHub Actions run #50](https://github.com/pskeffington/games_bit/actions/runs/46103098317): success after adding survival damage cooldown and hit-position changes.
+- Evidence type: BUILT + STATIC CHECKED. The new Chase and Survival genres have not had emulator gameplay verified. The earlier user playtest of Collect does not prove the refactored ROM was re-tested.
