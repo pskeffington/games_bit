@@ -236,7 +236,7 @@ update_player:
     rts
 .endif
 
-.include "src/nes/engine/rules.inc"
+.include "engine/rules.inc"
 
 ; Score selects the next predetermined collectible position.
 ; This deterministic sequence is a gameplay fixture, not random generation.
